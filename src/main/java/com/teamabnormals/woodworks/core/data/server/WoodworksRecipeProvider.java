@@ -1,15 +1,16 @@
 package com.teamabnormals.woodworks.core.data.server;
 
-import com.teamabnormals.blueprint.core.api.conditions.BlueprintAndCondition;
 import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
 import com.teamabnormals.woodworks.common.WoodenChestRecipe;
 import com.teamabnormals.woodworks.common.item.crafting.SawmillRecipe;
 import com.teamabnormals.woodworks.core.Woodworks;
-import com.teamabnormals.woodworks.core.registry.WoodworksRecipes.WoodworksRecipeSerializers;
+import com.teamabnormals.woodworks.core.other.WoodworksCompat;
+import com.teamabnormals.woodworks.integration.vanillabackport.VBIntegration;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.BlockFamilies;
 import net.minecraft.data.BlockFamily;
@@ -42,7 +43,7 @@ public class WoodworksRecipeProvider extends BlueprintRecipeProvider implements 
 	}
 
 	@Override
-	public void buildRecipes(RecipeOutput output) {
+	public void buildRecipes(RecipeOutput output, Provider provider) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, SAWMILL.get()).define('I', Tags.Items.INGOTS_IRON).define('#', ItemTags.PLANKS).define('S', ItemTags.WOODEN_SLABS).pattern("#I").pattern("# ").pattern("#S").unlockedBy("has_planks", has(ItemTags.PLANKS)).save(output.withConditions(SAWMILL_ENABLED));
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Blocks.BOOKSHELF).define('#', ItemTags.PLANKS).define('X', Items.BOOK).pattern("###").pattern("XXX").pattern("###").unlockedBy("has_book", has(Items.BOOK)).save(output.withConditions(config(COMMON.woodenBookshelves, "wooden_bookshelves", true)));
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Blocks.CHISELED_BOOKSHELF).define('#', ItemTags.PLANKS).define('X', ItemTags.WOODEN_SLABS).pattern("###").pattern("XXX").pattern("###").unlockedBy("has_book", has(Items.BOOK)).save(output.withConditions(config(COMMON.woodenBookshelves, "wooden_bookshelves", true)));
@@ -92,6 +93,8 @@ public class WoodworksRecipeProvider extends BlueprintRecipeProvider implements 
 		sawmillRecipes(output, BlockFamilies.BAMBOO_MOSAIC, null, null, null);
 		sawmillRecipes(output, BlockFamilies.CRIMSON_PLANKS, ItemTags.CRIMSON_STEMS, CRIMSON_BOARDS.get(), CRIMSON_LADDER.get());
 		sawmillRecipes(output, BlockFamilies.WARPED_PLANKS, ItemTags.WARPED_STEMS, WARPED_BOARDS.get(), WARPED_LADDER.get());
+
+		if (WoodworksCompat.vanillaBackport()) VBIntegration.addRecipes(output, provider);
 	}
 
 	public static void baseRecipes(RecipeOutput output, ItemLike planks, ItemLike slab, ItemLike boards, ItemLike bookshelf, ItemLike chiseledBookshelf, ItemLike ladder, ItemLike beehive, ItemLike chest, ItemLike trappedChest) {
@@ -99,13 +102,12 @@ public class WoodworksRecipeProvider extends BlueprintRecipeProvider implements 
 	}
 
 	public static void baseRecipes(RecipeOutput output, ItemLike planks, ItemLike slab, ItemLike boards, ItemLike bookshelf, ItemLike chiseledBookshelf, ItemLike ladder, ItemLike beehive, ItemLike chest, ItemLike trappedChest, String modid) {
-		boolean compat = !modid.equals(Woodworks.MOD_ID);
-
-		ICondition boardsCondition = compat ? compat(WOODEN_BOARDS) : WOODEN_BOARDS;
-		ICondition bookshelfCondition = compat ? compat(WOODEN_BOOKSHELVES) : WOODEN_BOOKSHELVES;
-		ICondition ladderCondition = compat ? compat(WOODEN_LADDERS) : WOODEN_LADDERS;
-		ICondition beehiveCondition = compat ? compat(WOODEN_BEEHIVES) : WOODEN_BEEHIVES;
-		ICondition chestCondition = compat ? compat(WOODEN_CHESTS) : WOODEN_CHESTS;
+		ICondition boardsCondition = compat(modid, WOODEN_BOARDS);
+		ICondition bookshelfCondition = compat(modid, WOODEN_BOOKSHELVES);
+		ICondition ladderCondition = compat(modid, WOODEN_LADDERS);
+		ICondition beehiveCondition = compat(modid, WOODEN_BEEHIVES);
+		ICondition chestCondition = compat(modid, WOODEN_CHESTS);
+		if (modid.equals("vanillabackport")) modid = Woodworks.MOD_ID;
 
 		String prefix = planks == Blocks.OAK_PLANKS ? "oak_" : "";
 		if (boards != null) {
@@ -146,7 +148,6 @@ public class WoodworksRecipeProvider extends BlueprintRecipeProvider implements 
 	}
 
 	public static void sawmillRecipes(RecipeOutput output, BlockFamily family, TagKey<Item> logs, ItemLike boards, ItemLike ladder, String modid, boolean half) {
-		boolean compat = !modid.equals(Woodworks.MOD_ID);
 		boolean full = !half;
 
 		ItemLike planks = family.getBaseBlock();
@@ -162,7 +163,11 @@ public class WoodworksRecipeProvider extends BlueprintRecipeProvider implements 
 		ItemLike stairs = family.get(BlockFamily.Variant.STAIRS);
 		ItemLike trapdoor = family.get(BlockFamily.Variant.TRAPDOOR);
 
-		ICondition sawmillCondition = compat ? compat(SAWMILL_ENABLED) : SAWMILL_ENABLED;
+		ICondition sawmillCondition = compat(modid, SAWMILL_ENABLED);
+		ICondition boardsCondition = compat(modid, SAWMILL_ENABLED, WOODEN_BOARDS);
+		ICondition ladderCondition = compat(modid, SAWMILL_ENABLED, WOODEN_LADDERS);
+		if (modid.equals("vanillabackport")) modid = Woodworks.MOD_ID;
+
 		sawmillRecipe(output, sawmillCondition, RecipeCategory.BUILDING_BLOCKS, logs, planks, full ? 4 : 2, "", modid);
 		sawmillRecipe(output, sawmillCondition, RecipeCategory.REDSTONE, planks, button, 1, "", modid);
 		sawmillRecipe(output, sawmillCondition, RecipeCategory.REDSTONE, logs, button, full ? 4 : 2, "", modid);
@@ -179,13 +184,11 @@ public class WoodworksRecipeProvider extends BlueprintRecipeProvider implements 
 		sawmillRecipe(output, sawmillCondition, RecipeCategory.REDSTONE, logs, trapdoor, full ? 2 : 1, "", modid);
 
 		if (boards != null) {
-			ICondition boardsCondition = compat ? compat(SAWMILL_ENABLED, WOODEN_BOARDS) : new BlueprintAndCondition(SAWMILL_ENABLED, WOODEN_BOARDS);
 			sawmillRecipe(output, boardsCondition, RecipeCategory.BUILDING_BLOCKS, planks, boards, 1, "", modid);
 			sawmillRecipe(output, boardsCondition, RecipeCategory.BUILDING_BLOCKS, logs, boards, full ? 4 : 2, "", modid);
 		}
 
 		if (ladder != null) {
-			ICondition ladderCondition = compat ? compat(SAWMILL_ENABLED, WOODEN_LADDERS) : new BlueprintAndCondition(SAWMILL_ENABLED, WOODEN_LADDERS);
 			String prefix = planks == Blocks.OAK_PLANKS ? "oak_" : "";
 			sawmillRecipe(output, ladderCondition, RecipeCategory.DECORATIONS, planks, ladder, 1, prefix, modid);
 			sawmillRecipe(output, ladderCondition, RecipeCategory.DECORATIONS, logs, ladder, full ? 4 : 2, prefix, modid);
@@ -197,7 +200,8 @@ public class WoodworksRecipeProvider extends BlueprintRecipeProvider implements 
 	}
 
 	public static void conditionalLeafPileRecipes(RecipeOutput output, ItemLike leaves, ItemLike leafPile, String modid) {
-		ICondition condition = modid.equals(Woodworks.MOD_ID) ? LEAF_PILES : compat(LEAF_PILES);
+		ICondition condition = compat(modid, LEAF_PILES);
+		if (modid.equals("vanillabackport")) modid = Woodworks.MOD_ID;
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, leafPile, 4).requires(leaves).group("leaf_pile").unlockedBy(getHasName(leaves), has(leaves)).save(output.withConditions(condition));
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, leaves).define('#', leafPile).pattern("##").pattern("##").group("leaves").unlockedBy(getHasName(leafPile), has(leafPile)).save(output.withConditions(condition), getConversionRecipeName(modid, leaves, leafPile));
 	}

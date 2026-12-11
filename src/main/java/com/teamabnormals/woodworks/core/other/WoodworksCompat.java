@@ -4,6 +4,7 @@ import com.teamabnormals.blueprint.core.util.DataUtil;
 import com.teamabnormals.woodworks.core.Woodworks;
 import com.teamabnormals.woodworks.core.registry.WoodworksBlocks;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.fml.ModList;
 
 public class WoodworksCompat {
 
@@ -57,5 +58,9 @@ public class WoodworksCompat {
 		DataUtil.registerFlammable(WoodworksBlocks.MANGROVE_BEEHIVE.get(), 5, 20);
 		DataUtil.registerFlammable(WoodworksBlocks.CHERRY_BEEHIVE.get(), 5, 20);
 		DataUtil.registerFlammable(WoodworksBlocks.BAMBOO_BEEHIVE.get(), 5, 20);
+	}
+
+	public static boolean vanillaBackport() {
+		return ModList.get().isLoaded("vanillabackport");
 	}
 }

@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "blueprint:and",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "vanillabackport"
+        },
+        {
+          "type": "woodworks:config",
+          "value": "leaf_piles"
+        }
+      ]
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "woodworks:yellow_poplar_leaves_from_yellow_poplar_leaf_pile"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_yellow_poplar_leaf_pile": {
+      "conditions": {
+        "items": [
+          {
+            "items": "woodworks:yellow_poplar_leaf_pile"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_yellow_poplar_leaf_pile"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "woodworks:yellow_poplar_leaves_from_yellow_poplar_leaf_pile"
+    ]
+  }
+}

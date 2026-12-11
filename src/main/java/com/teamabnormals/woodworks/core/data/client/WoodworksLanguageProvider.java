@@ -9,7 +9,6 @@ import com.teamabnormals.woodworks.core.registry.WoodworksBlocks;
 import com.teamabnormals.woodworks.integration.jei.SawingRecipeCategory;
 import net.minecraft.Util;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
 
 public class WoodworksLanguageProvider extends BlueprintLanguageProvider {
 

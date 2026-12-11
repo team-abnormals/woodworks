@@ -36,7 +36,7 @@ public class WoodworksRecipes {
 		});
 	}
 
-	@EventBusSubscriber(modid = Woodworks.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+	@EventBusSubscriber(modid = Woodworks.MOD_ID, value = Dist.CLIENT)
 	public static class ClayworksRecipeCategories {
 		public static final RecipeBookCategories SAWMILL = RecipeBookCategories.valueOf("WOODWORKS_SAWMILL");
 

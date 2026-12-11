@@ -13,9 +13,7 @@ import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.ValidationContext;
@@ -27,7 +25,6 @@ import net.neoforged.neoforge.common.Tags;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import static com.teamabnormals.woodworks.core.registry.WoodworksBlocks.*;
 
@@ -42,7 +39,7 @@ public class WoodworksLootTableProvider extends LootTableProvider {
 	}
 
 	private static class WoodworksBlockLoot extends BlockLootSubProvider {
-		private static final Set<Item> EXPLOSION_RESISTANT = Stream.of(Blocks.DRAGON_EGG, Blocks.BEACON, Blocks.CONDUIT, Blocks.SKELETON_SKULL, Blocks.WITHER_SKELETON_SKULL, Blocks.PLAYER_HEAD, Blocks.ZOMBIE_HEAD, Blocks.CREEPER_HEAD, Blocks.DRAGON_HEAD, Blocks.PIGLIN_HEAD, Blocks.SHULKER_BOX, Blocks.BLACK_SHULKER_BOX, Blocks.BLUE_SHULKER_BOX, Blocks.BROWN_SHULKER_BOX, Blocks.CYAN_SHULKER_BOX, Blocks.GRAY_SHULKER_BOX, Blocks.GREEN_SHULKER_BOX, Blocks.LIGHT_BLUE_SHULKER_BOX, Blocks.LIGHT_GRAY_SHULKER_BOX, Blocks.LIME_SHULKER_BOX, Blocks.MAGENTA_SHULKER_BOX, Blocks.ORANGE_SHULKER_BOX, Blocks.PINK_SHULKER_BOX, Blocks.PURPLE_SHULKER_BOX, Blocks.RED_SHULKER_BOX, Blocks.WHITE_SHULKER_BOX, Blocks.YELLOW_SHULKER_BOX).map(ItemLike::asItem).collect(Collectors.toSet());
+		private static final Set<Item> EXPLOSION_RESISTANT = Set.of();
 
 		protected WoodworksBlockLoot(Provider provider) {
 			super(EXPLOSION_RESISTANT, FeatureFlags.REGISTRY.allFlags(), provider);
@@ -119,6 +116,26 @@ public class WoodworksLootTableProvider extends LootTableProvider {
 			this.add(CHERRY_BEEHIVE.get(), this::createBeeHiveDrop);
 			this.add(CHERRY_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(TRAPPED_CHERRY_CHEST.get(), this::createNameableBlockEntityTable);
+
+			this.dropSelf(PALE_OAK_BOARDS.get());
+			this.add(PALE_OAK_LEAF_PILE.get(), this::createLeafPileDrops);
+			this.add(PALE_OAK_BOOKSHELF.get(), this::createBookshelfDrops);
+			this.dropWhenSilkTouch(CHISELED_PALE_OAK_BOOKSHELF.get());
+			this.dropSelf(PALE_OAK_LADDER.get());
+			this.add(PALE_OAK_BEEHIVE.get(), this::createBeeHiveDrop);
+			this.add(PALE_OAK_CHEST.get(), this::createNameableBlockEntityTable);
+			this.add(TRAPPED_PALE_OAK_CHEST.get(), this::createNameableBlockEntityTable);
+
+			this.dropSelf(POPLAR_BOARDS.get());
+			this.add(RED_POPLAR_LEAF_PILE.get(), this::createLeafPileDrops);
+			this.add(ORANGE_POPLAR_LEAF_PILE.get(), this::createLeafPileDrops);
+			this.add(YELLOW_POPLAR_LEAF_PILE.get(), this::createLeafPileDrops);
+			this.add(POPLAR_BOOKSHELF.get(), this::createBookshelfDrops);
+			this.dropWhenSilkTouch(CHISELED_POPLAR_BOOKSHELF.get());
+			this.dropSelf(POPLAR_LADDER.get());
+			this.add(POPLAR_BEEHIVE.get(), this::createBeeHiveDrop);
+			this.add(POPLAR_CHEST.get(), this::createNameableBlockEntityTable);
+			this.add(TRAPPED_POPLAR_CHEST.get(), this::createNameableBlockEntityTable);
 
 			this.add(BAMBOO_BOOKSHELF.get(), this::createBookshelfDrops);
 			this.dropWhenSilkTouch(CHISELED_BAMBOO_BOOKSHELF.get());

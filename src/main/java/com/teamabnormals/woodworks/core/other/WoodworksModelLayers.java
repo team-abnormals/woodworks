@@ -4,14 +4,13 @@ import com.teamabnormals.woodworks.client.renderer.block.DrawerBlockEntityRender
 import com.teamabnormals.woodworks.core.Woodworks;
 import com.teamabnormals.woodworks.core.registry.WoodworksBlockEntityTypes;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
 
-@EventBusSubscriber(modid = Woodworks.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = Woodworks.MOD_ID, value = Dist.CLIENT)
 public class WoodworksModelLayers {
 	public static final ModelLayerLocation BAMBOO_CLOSET_LEFT = register("bamboo_closet_left");
 	public static final ModelLayerLocation BAMBOO_CLOSET_TALL_LEFT = register("bamboo_closet_tall_left");

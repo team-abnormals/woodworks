@@ -43,10 +43,19 @@ public class WoodworksConditions {
 		return config(value, key, false);
 	}
 
-	public static BlueprintAndCondition compat(ICondition... condition) {
+	public static ICondition compat(String modid, ICondition... conditions) {
 		List<ICondition> list = Lists.newArrayList();
-		list.add(WOODWORKS_LOADED);
-		list.addAll(List.of(condition));
+
+		boolean compat = !modid.equals(Woodworks.MOD_ID);
+		boolean backport = modid.equals("vanillabackport");
+
+		if (compat) list.add(new ModLoadedCondition(backport ? modid : Woodworks.MOD_ID));
+		list.addAll(List.of(conditions));
+
+		if (list.size() == 1) {
+			return list.getFirst();
+		}
+
 		return new BlueprintAndCondition(list);
 	}
 }

@@ -1,9 +1,9 @@
 package com.teamabnormals.woodworks.core.data.client;
 
+import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.teamabnormals.blueprint.core.data.client.BlueprintBlockStateProvider;
 import com.teamabnormals.woodworks.core.Woodworks;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
@@ -54,6 +54,16 @@ public class WoodworksBlockStateProvider extends BlueprintBlockStateProvider {
 		this.leafPileBlock(Blocks.CHERRY_LEAVES, CHERRY_LEAF_PILE);
 		this.woodworksBlocks(Blocks.CHERRY_PLANKS, CHERRY_BOARDS, CHERRY_LADDER, CHERRY_BOOKSHELF, CHERRY_BEEHIVE, CHERRY_CHEST, TRAPPED_CHERRY_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_CHERRY_BOOKSHELF, CHERRY_BOOKSHELF_POSITIONS);
+
+		this.leafPileBlock(ModBlocks.PALE_OAK_LEAVES.get(), PALE_OAK_LEAF_PILE);
+		this.woodworksBlocks(ModBlocks.PALE_OAK_PLANKS.get(), PALE_OAK_BOARDS, PALE_OAK_LADDER, PALE_OAK_BOOKSHELF, PALE_OAK_BEEHIVE, PALE_OAK_CHEST, TRAPPED_PALE_OAK_CHEST);
+		// this.chiseledBookshelfBlock(CHISELED_PALE_OAK_BOOKSHELF, PALE_OAK_BOOKSHELF_POSITIONS);
+
+		this.leafPileBlock(ModBlocks.RED_POPLAR_LEAVES.get(), RED_POPLAR_LEAF_PILE);
+		this.leafPileBlock(ModBlocks.ORANGE_POPLAR_LEAVES.get(), ORANGE_POPLAR_LEAF_PILE);
+		this.leafPileBlock(ModBlocks.YELLOW_POPLAR_LEAVES.get(), YELLOW_POPLAR_LEAF_PILE);
+		this.woodworksBlocks(ModBlocks.POPLAR_PLANKS.get(), POPLAR_BOARDS, POPLAR_LADDER, POPLAR_BOOKSHELF, POPLAR_BEEHIVE, POPLAR_CHEST, TRAPPED_POPLAR_CHEST);
+		// this.chiseledBookshelfBlock(CHISELED_POPLAR_BOOKSHELF, POPLAR_BOOKSHELF_POSITIONS);
 
 		this.ladderBlock(BAMBOO_LADDER);
 		this.bookshelfBlock(Blocks.BAMBOO_PLANKS, BAMBOO_BOOKSHELF);

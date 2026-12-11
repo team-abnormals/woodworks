@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "blueprint:and",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "vanillabackport"
+        },
+        {
+          "type": "woodworks:config",
+          "value": "wooden_bookshelves"
+        }
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "chiseled_wooden_bookshelf",
+  "key": {
+    "#": {
+      "item": "minecraft:pale_oak_planks"
+    },
+    "X": {
+      "item": "minecraft:pale_oak_slab"
+    }
+  },
+  "pattern": [
+    "###",
+    "XXX",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "woodworks:chiseled_pale_oak_bookshelf"
+  }
+}

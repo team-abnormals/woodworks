@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "blueprint:and",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "vanillabackport"
+        },
+        {
+          "type": "woodworks:config",
+          "value": "leaf_piles"
+        }
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "leaf_pile",
+  "ingredients": [
+    {
+      "item": "minecraft:orange_poplar_leaves"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "woodworks:orange_poplar_leaf_pile"
+  }
+}
