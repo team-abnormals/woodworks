@@ -6,6 +6,7 @@ import com.teamabnormals.blueprint.common.block.LeafPileBlock;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintChestBlock;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintTrappedChestBlock;
 import com.teamabnormals.blueprint.core.other.tags.BlueprintItemTags;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.PropertyUtil.WoodSetProperties;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
@@ -197,18 +198,18 @@ public class WoodworksBlocks {
 				.tab(REDSTONE_BLOCKS)
 				.addItemsAfter(of(Items.TRAPPED_CHEST), TRAPPED_OAK_CHEST, TRAPPED_SPRUCE_CHEST, TRAPPED_BIRCH_CHEST, TRAPPED_JUNGLE_CHEST, TRAPPED_ACACIA_CHEST, TRAPPED_DARK_OAK_CHEST, TRAPPED_MANGROVE_CHEST, TRAPPED_CHERRY_CHEST, TRAPPED_BAMBOO_CLOSET, TRAPPED_CRIMSON_CHEST, TRAPPED_WARPED_CHEST);
 
-		CreativeModeTabContentsPopulator.mod(Woodworks.MOD_ID + "_vanillabackport")
+		CreativeModeTabContentsPopulator.mod(Woodworks.MOD_ID + CompatUtil.VANILLA_BACKPORT)
 				.tab(BUILDING_BLOCKS)
-				.addItemsAfter(modLoaded(CHERRY_BOARDS, "vanillabackport"), PALE_OAK_BOARDS, POPLAR_BOARDS)
+				.addItemsAfter(modLoaded(CHERRY_BOARDS, CompatUtil.VANILLA_BACKPORT), PALE_OAK_BOARDS, POPLAR_BOARDS)
 				.tab(NATURAL_BLOCKS)
-				.addItemsAfter(modLoaded(CHERRY_LEAF_PILE, "vanillabackport"), PALE_OAK_LEAF_PILE, RED_POPLAR_LEAF_PILE, ORANGE_POPLAR_LEAF_PILE, YELLOW_POPLAR_LEAF_PILE)
+				.addItemsAfter(modLoaded(CHERRY_LEAF_PILE, CompatUtil.VANILLA_BACKPORT), PALE_OAK_LEAF_PILE, RED_POPLAR_LEAF_PILE, ORANGE_POPLAR_LEAF_PILE, YELLOW_POPLAR_LEAF_PILE)
 				.tab(FUNCTIONAL_BLOCKS)
-				.addItemsAfter(modLoaded(CHERRY_LADDER, "vanillabackport"), PALE_OAK_LADDER, POPLAR_LADDER)
-				.addItemsAfter(modLoaded(CHERRY_BEEHIVE, "vanillabackport"), PALE_OAK_BEEHIVE, POPLAR_BEEHIVE)
-				.addItemsAfter(modLoaded(CHISELED_CHERRY_BOOKSHELF, "vanillabackport"), PALE_OAK_BOOKSHELF, CHISELED_PALE_OAK_BOOKSHELF, POPLAR_BOOKSHELF, CHISELED_POPLAR_BOOKSHELF)
-				.addItemsAfter(modLoaded(CHERRY_CHEST, "vanillabackport"), PALE_OAK_CHEST, POPLAR_CHEST)
+				.addItemsAfter(modLoaded(CHERRY_LADDER, CompatUtil.VANILLA_BACKPORT), PALE_OAK_LADDER, POPLAR_LADDER)
+				.addItemsAfter(modLoaded(CHERRY_BEEHIVE, CompatUtil.VANILLA_BACKPORT), PALE_OAK_BEEHIVE, POPLAR_BEEHIVE)
+				.addItemsAfter(modLoaded(CHISELED_CHERRY_BOOKSHELF, CompatUtil.VANILLA_BACKPORT), PALE_OAK_BOOKSHELF, CHISELED_PALE_OAK_BOOKSHELF, POPLAR_BOOKSHELF, CHISELED_POPLAR_BOOKSHELF)
+				.addItemsAfter(modLoaded(CHERRY_CHEST, CompatUtil.VANILLA_BACKPORT), PALE_OAK_CHEST, POPLAR_CHEST)
 				.tab(REDSTONE_BLOCKS)
-				.addItemsAfter(modLoaded(TRAPPED_CHERRY_CHEST, "vanillabackport"), TRAPPED_PALE_OAK_CHEST, TRAPPED_POPLAR_CHEST);
+				.addItemsAfter(modLoaded(TRAPPED_CHERRY_CHEST, CompatUtil.VANILLA_BACKPORT), TRAPPED_PALE_OAK_CHEST, TRAPPED_POPLAR_CHEST);
 	}
 
 	public static Predicate<ItemStack> modLoaded(ItemLike item, String... modids) {
