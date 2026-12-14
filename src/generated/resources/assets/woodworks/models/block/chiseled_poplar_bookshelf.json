@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/chiseled_bookshelf",
+  "textures": {
+    "side": "woodworks:block/chiseled_poplar_bookshelf_side",
+    "top": "woodworks:block/chiseled_poplar_bookshelf_top"
+  }
+}

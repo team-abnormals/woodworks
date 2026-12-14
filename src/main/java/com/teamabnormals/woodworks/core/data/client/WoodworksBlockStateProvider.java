@@ -14,6 +14,7 @@ import static com.teamabnormals.woodworks.core.registry.WoodworksBlocks.*;
 
 public class WoodworksBlockStateProvider extends BlueprintBlockStateProvider {
 	public static final String[] CHERRY_BOOKSHELF_POSITIONS = new String[]{"far_left", "mid_left", "top_mid", "bottom_mid", "mid_right", "far_right"};
+	public static final String[] HORIZONTAL_BOOKSHELF_POSITIONS = new String[]{"outer_left", "mid_left", "inner_left", "inner_right", "mid_right", "outer_right"};
 
 	public WoodworksBlockStateProvider(PackOutput output, ExistingFileHelper helper) {
 		super(output, Woodworks.MOD_ID, helper);
@@ -57,13 +58,13 @@ public class WoodworksBlockStateProvider extends BlueprintBlockStateProvider {
 
 		this.leafPileBlock(ModBlocks.PALE_OAK_LEAVES.get(), PALE_OAK_LEAF_PILE);
 		this.woodworksBlocks(ModBlocks.PALE_OAK_PLANKS.get(), PALE_OAK_BOARDS, PALE_OAK_LADDER, PALE_OAK_BOOKSHELF, PALE_OAK_BEEHIVE, PALE_OAK_CHEST, TRAPPED_PALE_OAK_CHEST);
-		// this.chiseledBookshelfBlock(CHISELED_PALE_OAK_BOOKSHELF, PALE_OAK_BOOKSHELF_POSITIONS);
+		this.chiseledBookshelfBlock(CHISELED_PALE_OAK_BOOKSHELF);
 
 		this.leafPileBlock(ModBlocks.RED_POPLAR_LEAVES.get(), RED_POPLAR_LEAF_PILE);
 		this.leafPileBlock(ModBlocks.ORANGE_POPLAR_LEAVES.get(), ORANGE_POPLAR_LEAF_PILE);
 		this.leafPileBlock(ModBlocks.YELLOW_POPLAR_LEAVES.get(), YELLOW_POPLAR_LEAF_PILE);
 		this.woodworksBlocks(ModBlocks.POPLAR_PLANKS.get(), POPLAR_BOARDS, POPLAR_LADDER, POPLAR_BOOKSHELF, POPLAR_BEEHIVE, POPLAR_CHEST, TRAPPED_POPLAR_CHEST);
-		// this.chiseledBookshelfBlock(CHISELED_POPLAR_BOOKSHELF, POPLAR_BOOKSHELF_POSITIONS);
+		this.chiseledBookshelfBlock(CHISELED_POPLAR_BOOKSHELF, HORIZONTAL_BOOKSHELF_POSITIONS);
 
 		this.ladderBlock(BAMBOO_LADDER);
 		this.bookshelfBlock(Blocks.BAMBOO_PLANKS, BAMBOO_BOOKSHELF);

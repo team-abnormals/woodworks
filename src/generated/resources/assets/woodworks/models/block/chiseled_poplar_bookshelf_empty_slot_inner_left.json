@@ -1,0 +1,6 @@
+{
+  "parent": "woodworks:block/chiseled_poplar_bookshelf_slot_inner_left",
+  "textures": {
+    "texture": "woodworks:block/chiseled_poplar_bookshelf_empty"
+  }
+}

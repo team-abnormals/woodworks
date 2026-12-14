@@ -95,7 +95,7 @@ public class WoodworksBlocks {
 	public static final DeferredBlock<Block> CHISELED_MANGROVE_BOOKSHELF = BLOCKS.createBlock("chiseled_mangrove_bookshelf", () -> new ChiseledMangroveBookShelfBlock(WoodworksProperties.MANGROVE_WOOD.chiseledBookshelf()));
 	public static final DeferredBlock<Block> CHISELED_CHERRY_BOOKSHELF = BLOCKS.createBlock("chiseled_cherry_bookshelf", () -> new ChiseledCherryBookShelfBlock(WoodworksProperties.CHERRY_WOOD.chiseledBookshelf()));
 	public static final DeferredBlock<Block> CHISELED_PALE_OAK_BOOKSHELF = BLOCKS.createBlock("chiseled_pale_oak_bookshelf", () -> new BlueprintChiseledBookShelfBlock(WoodworksProperties.PALE_OAK_WOOD.chiseledBookshelf()));
-	public static final DeferredBlock<Block> CHISELED_POPLAR_BOOKSHELF = BLOCKS.createBlock("chiseled_poplar_bookshelf", () -> new BlueprintChiseledBookShelfBlock(WoodworksProperties.POPLAR_WOOD.chiseledBookshelf()));
+	public static final DeferredBlock<Block> CHISELED_POPLAR_BOOKSHELF = BLOCKS.createBlock("chiseled_poplar_bookshelf", () -> new ChiseledPoplarBookShelfBlock(WoodworksProperties.POPLAR_WOOD.chiseledBookshelf()));
 	public static final DeferredBlock<Block> CHISELED_BAMBOO_BOOKSHELF = BLOCKS.createBlock("chiseled_bamboo_bookshelf", () -> new ChiseledBambooBookShelfBlock(WoodworksProperties.BAMBOO_WOOD.chiseledBookshelf()));
 	public static final DeferredBlock<Block> CHISELED_CRIMSON_BOOKSHELF = BLOCKS.createBlock("chiseled_crimson_bookshelf", () -> new ChiseledCrimsonBookShelfBlock(WoodworksProperties.CRIMSON_STEM.chiseledBookshelf()));
 	public static final DeferredBlock<Block> CHISELED_WARPED_BOOKSHELF = BLOCKS.createBlock("chiseled_warped_bookshelf", () -> new ChiseledSpruceBookShelfBlock(WoodworksProperties.WARPED_STEM.chiseledBookshelf()));
