@@ -18,6 +18,7 @@ import com.teamabnormals.woodworks.core.other.WoodworksCompat;
 import com.teamabnormals.woodworks.core.registry.WoodworksSoundEvents.WoodworksSoundTypes;
 import com.teamabnormals.woodworks.core.registry.helper.WoodworksBlockSubRegistryHelper;
 import com.teamabnormals.woodworks.integration.vanillabackport.VBIntegration;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -37,6 +38,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.function.Predicate;
 
+import static com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator.Entry.ofID;
 import static net.minecraft.world.item.CreativeModeTabs.*;
 import static net.minecraft.world.item.crafting.Ingredient.of;
 
@@ -200,7 +202,8 @@ public class WoodworksBlocks {
 
 		CreativeModeTabContentsPopulator.mod(Woodworks.MOD_ID + CompatUtil.VANILLA_BACKPORT)
 				.tab(BUILDING_BLOCKS)
-				.addItemsAfter(modLoaded(CHERRY_BOARDS, CompatUtil.VANILLA_BACKPORT), PALE_OAK_BOARDS, POPLAR_BOARDS)
+				.addItemsAfter(ofID(ResourceLocation.withDefaultNamespace("pale_oak_planks"), CompatUtil.VANILLA_BACKPORT), PALE_OAK_BOARDS)
+				.addItemsAfter(ofID(ResourceLocation.withDefaultNamespace("poplar_planks"), CompatUtil.VANILLA_BACKPORT), POPLAR_BOARDS)
 				.tab(NATURAL_BLOCKS)
 				.addItemsAfter(modLoaded(CHERRY_LEAF_PILE, CompatUtil.VANILLA_BACKPORT), PALE_OAK_LEAF_PILE, RED_POPLAR_LEAF_PILE, ORANGE_POPLAR_LEAF_PILE, YELLOW_POPLAR_LEAF_PILE)
 				.tab(FUNCTIONAL_BLOCKS)
