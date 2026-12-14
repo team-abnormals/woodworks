@@ -50,6 +50,18 @@
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
+  "block.bamboo_wood_closet.close": {
+    "sounds": [
+      "woodworks:block/bamboo_wood_closet/close1"
+    ],
+    "subtitle": "subtitles.woodworks.block.closet.close"
+  },
+  "block.bamboo_wood_closet.open": {
+    "sounds": [
+      "woodworks:block/bamboo_wood_closet/open1"
+    ],
+    "subtitle": "subtitles.woodworks.block.closet.open"
+  },
   "block.bamboo_wood_ladder.break": {
     "sounds": [
       {
@@ -128,6 +140,18 @@
       "woodworks:block/bamboo_wood_ladder/step5"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.cherry_wood_chest.close": {
+    "sounds": [
+      "woodworks:block/cherry_wood_chest/close1"
+    ],
+    "subtitle": "subtitles.block.chest.close"
+  },
+  "block.cherry_wood_chest.open": {
+    "sounds": [
+      "woodworks:block/cherry_wood_chest/open1"
+    ],
+    "subtitle": "subtitles.block.chest.open"
   },
   "block.cherry_wood_chiseled_bookshelf.break": {
     "sounds": [
@@ -229,24 +253,17 @@
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
-  "block.closet.close": {
+  "block.nether_wood_chest.close": {
     "sounds": [
-      "woodworks:block/bamboo_wood_closet/close1"
+      "woodworks:block/nether_wood_chest/close1"
     ],
-    "subtitle": "subtitles.woodworks.block.closet.close"
+    "subtitle": "subtitles.block.chest.close"
   },
-  "block.closet.locked": {
+  "block.nether_wood_chest.open": {
     "sounds": [
-      "block/chest/close_locked",
-      "block/chest/open_locked"
+      "woodworks:block/nether_wood_chest/open1"
     ],
-    "subtitle": "subtitles.woodworks.block.closet.locked"
-  },
-  "block.closet.open": {
-    "sounds": [
-      "woodworks:block/bamboo_wood_closet/open1"
-    ],
-    "subtitle": "subtitles.woodworks.block.closet.open"
+    "subtitle": "subtitles.block.chest.open"
   },
   "block.nether_wood_chiseled_bookshelf.break": {
     "sounds": [

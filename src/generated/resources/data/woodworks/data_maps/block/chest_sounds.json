@@ -1,0 +1,36 @@
+{
+  "values": {
+    "woodworks:bamboo_closet": {
+      "close_sound": "woodworks:block.bamboo_wood_closet.close",
+      "open_sound": "woodworks:block.bamboo_wood_closet.open"
+    },
+    "woodworks:cherry_chest": {
+      "close_sound": "woodworks:block.cherry_wood_chest.close",
+      "open_sound": "woodworks:block.cherry_wood_chest.open"
+    },
+    "woodworks:crimson_chest": {
+      "close_sound": "woodworks:block.nether_wood_chest.close",
+      "open_sound": "woodworks:block.nether_wood_chest.open"
+    },
+    "woodworks:trapped_bamboo_closet": {
+      "close_sound": "woodworks:block.bamboo_wood_closet.close",
+      "open_sound": "woodworks:block.bamboo_wood_closet.open"
+    },
+    "woodworks:trapped_cherry_chest": {
+      "close_sound": "woodworks:block.cherry_wood_chest.close",
+      "open_sound": "woodworks:block.cherry_wood_chest.open"
+    },
+    "woodworks:trapped_crimson_chest": {
+      "close_sound": "woodworks:block.nether_wood_chest.close",
+      "open_sound": "woodworks:block.nether_wood_chest.open"
+    },
+    "woodworks:trapped_warped_chest": {
+      "close_sound": "woodworks:block.nether_wood_chest.close",
+      "open_sound": "woodworks:block.nether_wood_chest.open"
+    },
+    "woodworks:warped_chest": {
+      "close_sound": "woodworks:block.nether_wood_chest.close",
+      "open_sound": "woodworks:block.nether_wood_chest.open"
+    }
+  }
+}

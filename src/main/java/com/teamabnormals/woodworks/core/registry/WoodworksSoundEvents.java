@@ -20,11 +20,9 @@ public class WoodworksSoundEvents {
 	public static final DeferredHolder<SoundEvent, SoundEvent> CHERRY_WOOD_CHISELED_BOOKSHELF_PLACE = SOUND_EVENTS.createSoundEvent("block.cherry_wood_chiseled_bookshelf.place");
 	public static final DeferredHolder<SoundEvent, SoundEvent> CHERRY_WOOD_CHISELED_BOOKSHELF_HIT = SOUND_EVENTS.createSoundEvent("block.cherry_wood_chiseled_bookshelf.hit");
 	public static final DeferredHolder<SoundEvent, SoundEvent> CHERRY_WOOD_CHISELED_BOOKSHELF_FALL = SOUND_EVENTS.createSoundEvent("block.cherry_wood_chiseled_bookshelf.fall");
-
-	public static final DeferredHolder<SoundEvent, SoundEvent> BAMBOO_WOOD_CLOSET_OPEN = SOUND_EVENTS.createSoundEvent("block.closet.open");
-	public static final DeferredHolder<SoundEvent, SoundEvent> BAMBOO_WOOD_CLOSET_CLOSE = SOUND_EVENTS.createSoundEvent("block.closet.close");
-	public static final DeferredHolder<SoundEvent, SoundEvent> BAMBOO_WOOD_CLOSET_LOCKED = SOUND_EVENTS.createSoundEvent("block.closet.locked");
-
+	
+	public static final DeferredHolder<SoundEvent, SoundEvent> CHERRY_WOOD_CHEST_OPEN = SOUND_EVENTS.createSoundEvent("block.cherry_wood_chest.open");
+	public static final DeferredHolder<SoundEvent, SoundEvent> CHERRY_WOOD_CHEST_CLOSE = SOUND_EVENTS.createSoundEvent("block.cherry_wood_chest.close");
 	public static final DeferredHolder<SoundEvent, SoundEvent> BAMBOO_WOOD_LADDER_BREAK = SOUND_EVENTS.createSoundEvent("block.bamboo_wood_ladder.break");
 	public static final DeferredHolder<SoundEvent, SoundEvent> BAMBOO_WOOD_LADDER_STEP = SOUND_EVENTS.createSoundEvent("block.bamboo_wood_ladder.step");
 	public static final DeferredHolder<SoundEvent, SoundEvent> BAMBOO_WOOD_LADDER_PLACE = SOUND_EVENTS.createSoundEvent("block.bamboo_wood_ladder.place");
@@ -37,6 +35,9 @@ public class WoodworksSoundEvents {
 	public static final DeferredHolder<SoundEvent, SoundEvent> BAMBOO_WOOD_CHISELED_BOOKSHELF_HIT = SOUND_EVENTS.createSoundEvent("block.bamboo_wood_chiseled_bookshelf.hit");
 	public static final DeferredHolder<SoundEvent, SoundEvent> BAMBOO_WOOD_CHISELED_BOOKSHELF_FALL = SOUND_EVENTS.createSoundEvent("block.bamboo_wood_chiseled_bookshelf.fall");
 
+	public static final DeferredHolder<SoundEvent, SoundEvent> BAMBOO_WOOD_CLOSET_OPEN = SOUND_EVENTS.createSoundEvent("block.bamboo_wood_closet.open");
+	public static final DeferredHolder<SoundEvent, SoundEvent> BAMBOO_WOOD_CLOSET_CLOSE = SOUND_EVENTS.createSoundEvent("block.bamboo_wood_closet.close");
+
 	public static final DeferredHolder<SoundEvent, SoundEvent> NETHER_WOOD_LADDER_BREAK = SOUND_EVENTS.createSoundEvent("block.nether_wood_ladder.break");
 	public static final DeferredHolder<SoundEvent, SoundEvent> NETHER_WOOD_LADDER_STEP = SOUND_EVENTS.createSoundEvent("block.nether_wood_ladder.step");
 	public static final DeferredHolder<SoundEvent, SoundEvent> NETHER_WOOD_LADDER_PLACE = SOUND_EVENTS.createSoundEvent("block.nether_wood_ladder.place");
@@ -48,6 +49,9 @@ public class WoodworksSoundEvents {
 	public static final DeferredHolder<SoundEvent, SoundEvent> NETHER_WOOD_CHISELED_BOOKSHELF_PLACE = SOUND_EVENTS.createSoundEvent("block.nether_wood_chiseled_bookshelf.place");
 	public static final DeferredHolder<SoundEvent, SoundEvent> NETHER_WOOD_CHISELED_BOOKSHELF_HIT = SOUND_EVENTS.createSoundEvent("block.nether_wood_chiseled_bookshelf.hit");
 	public static final DeferredHolder<SoundEvent, SoundEvent> NETHER_WOOD_CHISELED_BOOKSHELF_FALL = SOUND_EVENTS.createSoundEvent("block.nether_wood_chiseled_bookshelf.fall");
+
+	public static final DeferredHolder<SoundEvent, SoundEvent> NETHER_WOOD_CHEST_OPEN = SOUND_EVENTS.createSoundEvent("block.nether_wood_chest.open");
+	public static final DeferredHolder<SoundEvent, SoundEvent> NETHER_WOOD_CHEST_CLOSE = SOUND_EVENTS.createSoundEvent("block.nether_wood_chest.close");
 
 	public static class WoodworksSoundTypes {
 		public static final DeferredSoundType CHERRY_WOOD_CHISELED_BOOKSHELF = new DeferredSoundType(1.0F, 1.0F, CHERRY_WOOD_CHISELED_BOOKSHELF_BREAK, CHERRY_WOOD_CHISELED_BOOKSHELF_STEP, CHERRY_WOOD_CHISELED_BOOKSHELF_PLACE, CHERRY_WOOD_CHISELED_BOOKSHELF_HIT, CHERRY_WOOD_CHISELED_BOOKSHELF_FALL);

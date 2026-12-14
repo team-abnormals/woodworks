@@ -5,7 +5,8 @@
   "minVersion": "0.8",
   "refmap": "woodworks.refmap.json",
   "mixins": [
-    "AbstractChestedHorseMixin"
+    "AbstractChestedHorseMixin",
+    "ChestBlockEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1
