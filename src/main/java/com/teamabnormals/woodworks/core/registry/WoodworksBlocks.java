@@ -20,6 +20,7 @@ import com.teamabnormals.woodworks.core.registry.helper.WoodworksBlockSubRegistr
 import com.teamabnormals.woodworks.integration.vanillabackport.VBIntegration;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.CreativeModeTab.TabVisibility;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -233,8 +234,11 @@ public class WoodworksBlocks {
 
 	private static void removeTag(BuildCreativeModeTabContentsEvent event, TagKey<Item> tagKey, boolean condition) {
 		if (condition) {
-			event.getParentEntries().removeIf(stack -> stack.is(tagKey));
-			event.getSearchEntries().removeIf(stack -> stack.is(tagKey));
+			for (ItemStack stack : event.getParentEntries()) {
+				if (stack.is(tagKey)) {
+					event.remove(stack, TabVisibility.PARENT_AND_SEARCH_TABS);
+				}
+			}
 		}
 	}
 }
