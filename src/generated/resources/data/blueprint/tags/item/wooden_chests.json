@@ -12,18 +12,6 @@
     "woodworks:poplar_chest",
     "woodworks:bamboo_closet",
     "woodworks:crimson_chest",
-    "woodworks:warped_chest",
-    "woodworks:trapped_oak_chest",
-    "woodworks:trapped_spruce_chest",
-    "woodworks:trapped_birch_chest",
-    "woodworks:trapped_jungle_chest",
-    "woodworks:trapped_acacia_chest",
-    "woodworks:trapped_dark_oak_chest",
-    "woodworks:trapped_mangrove_chest",
-    "woodworks:trapped_cherry_chest",
-    "woodworks:trapped_pale_oak_chest",
-    "woodworks:trapped_poplar_chest",
-    "woodworks:trapped_crimson_chest",
-    "woodworks:trapped_warped_chest"
+    "woodworks:warped_chest"
   ]
 }

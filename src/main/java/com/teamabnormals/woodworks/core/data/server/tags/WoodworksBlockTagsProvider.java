@@ -29,8 +29,8 @@ public class WoodworksBlockTagsProvider extends BlockTagsProvider {
 	@Override
 	protected void addTags(Provider provider) {
 		this.collect(WOODEN_BOARDS, block -> block instanceof RotatedPillarBlock);
-		this.collect(WOODEN_CHESTS, block -> block instanceof ChestBlock && !(block instanceof TrappedChestBlock || block instanceof TrappedClosetBlock));
-		this.collect(WOODEN_TRAPPED_CHESTS, block -> block instanceof TrappedChestBlock || block instanceof TrappedClosetBlock);
+		this.collect(WOODEN_CHESTS, block -> block instanceof ChestBlock chest && !chest.defaultBlockState().isSignalSource());
+		this.collect(WOODEN_TRAPPED_CHESTS, block -> block instanceof ChestBlock chest && chest.defaultBlockState().isSignalSource());
 		this.collect(WOODEN_BEEHIVES, block -> block instanceof BeehiveBlock);
 		this.collect(WOODEN_LADDERS, block -> block instanceof LadderBlock);
 		this.collect(WOODEN_BOOKSHELVES, block -> !(block instanceof ChiseledBookShelfBlock) && block.builtInRegistryHolder().key().location().toString().contains("_bookshelf"));
